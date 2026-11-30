@@ -1,9 +1,9 @@
-import Cards from './ProductCard'
+import Cards from './productCard.jsx'
 
-function Carro() {
+function Carro(carro) {
     return (
         <div className='page-shell main-page'>
-            {Carro.map((item) => (
+            {carro.map((item) => (
                 <Cards key={item.product_id} item={item} />
             ))}
         </div>

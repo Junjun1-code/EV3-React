@@ -1,33 +1,55 @@
-const { jwtVerify } = require('../../util/auth/jwt')
+const neonAuthBaseUrlValue = process.env.VITE_NEON_AUTH_URL
 
-const authMiddleware = (req, res, next) => {
-  try {
-    const authHeader = req.headers.authorization
-    // console.log('🔍 Headers:', authHeader) // Verifica si el header está presente
+if (!neonAuthBaseUrlValue) {
+  throw new Error('VITE_NEON_AUTH_URL must be set to the Neon Auth base URL')
+}
 
-    if (!authHeader || !authHeader.startsWith('Bearer ')) {
-      return res.status(401).json({ status: false, code: 401, message: 'Token no proporcionado o formato incorrecto' })
-    }
+const neonAuthBaseUrl = new URL(neonAuthBaseUrlValue)
+if (neonAuthBaseUrl.protocol !== 'https:') {
+  throw new Error('VITE_NEON_AUTH_URL must use HTTPS')
+}
 
-    const token = authHeader.split(' ')[1] // Obtener solo el token
-    const decoded = jwtVerify(token)
+const neonAuthOrigin = neonAuthBaseUrl.origin
+const authPath = neonAuthBaseUrl.pathname.replace(/\/+$/, '')
+const jwksUrl = new URL(`${authPath}/.well-known/jwks.json`, neonAuthOrigin)
 
-    if (!decoded) {
-      return res.status(401).json({ status: false, code: 401, message: 'Token inválido' })
-    }
+const neonVerifier = import('jose').then(({ createRemoteJWKSet, jwtVerify }) => ({
+  JWKS: createRemoteJWKSet(jwksUrl),
+  jwtVerify
+}))
 
-    req.user = decoded // Guardar datos del usuario en `req.user`
-    // console.log('✅ Usuario autenticado:', req.user) // Debug para ver el usuario autenticado
-    next()
-  } catch (error) {
-    console.error('❌ Error en authMiddleware:', error.message)
-    
-    const errorMessage = error.name === 'TokenExpiredError' 
-      ? 'Token expirado, por favor inicia sesión nuevamente' 
-      : 'Token inválido'
+const authMiddleware = async (req, res, next) => {
+  const authHeader = req.headers.authorization
+  const bearerMatch = /^Bearer\s+([^\s]+)$/i.exec(authHeader || '')
 
-    return res.status(401).json({ status: false, code: 401, message: errorMessage })
+  if (!bearerMatch) {
+    return res.status(401).json({ status: false, code: 401, message: 'Token no proporcionado o formato incorrecto' })
   }
+
+  let payload
+  try {
+    const { JWKS, jwtVerify } = await neonVerifier
+    const result = await jwtVerify(bearerMatch[1], JWKS, {
+      algorithms: ['EdDSA'],
+      issuer: neonAuthOrigin,
+      audience: neonAuthOrigin
+    })
+    payload = result.payload
+  } catch (error) {
+    const invalidToken = error.code?.startsWith('ERR_JWT_') ||
+      error.code?.startsWith('ERR_JWS_') ||
+      error.code === 'ERR_JWKS_NO_MATCHING_KEY'
+
+    if (invalidToken) {
+      return res.status(401).json({ status: false, code: 401, message: 'Token de Neon Auth inválido o expirado' })
+    }
+
+    console.error('Neon Auth token verification failed:', error.message)
+    return res.status(503).json({ status: false, code: 503, message: 'No se pudo verificar el token con Neon Auth' })
+  }
+
+  req.user = payload
+  return next()
 }
 
 module.exports = authMiddleware

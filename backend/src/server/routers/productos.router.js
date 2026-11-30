@@ -1,13 +1,13 @@
 const { Router } = require('express')
-const catalogController = require('../controllers/catalog.controller.js')
+const productosController = require('../controllers/productos.controller.js')
 const authMiddleware = require('../middlewares/auth.middleware.js')
 
 const router = Router()
 
-router.get('/catalog', catalogController.ProductfindAll)
-router.get('/catalog/:id', catalogController.ProductfindById)
-router.post('/catalog', authMiddleware, catalogController.Productcreate)
-router.put('/catalog/:id', authMiddleware, catalogController.ProductupdateById)
-router.delete('/catalog/:id', authMiddleware, catalogController.ProductdeleteById)
+router.get('/catalog', productosController.ProductfindAll)
+router.get('/catalog/:id', productosController.ProductfindById)
+router.post('/catalog', authMiddleware, productosController.Productcreate)
+router.put('/catalog/:id', authMiddleware, productosController.ProductupdateById)
+router.delete('/catalog/:id', authMiddleware, productosController.ProductdeleteById)
 
 module.exports = router

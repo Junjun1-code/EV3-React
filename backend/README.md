@@ -15,7 +15,9 @@ DB_PASSWORD= postgres
 DB_HOST=localhost
 DB_PORT=5432
 DB_DATABASE=cornercoffeeshop
-# JSON WEB TOKEN (propio de cada uno, )
+# Neon Auth (misma URL configurada en VITE_NEON_AUTH_URL del frontend)
+NEON_AUTH_BASE_URL=https://tu-endpoint-neon-auth/neondb/auth
+# JWT legado para el endpoint /login propio; ya no autentica las rutas protegidas
 JWT_SECRET_KEY="tu_token"
 // fin .env
 

@@ -1,14 +1,55 @@
-import Cards from './ProductCard'
+import ProductCard from './productCard.jsx';
+import { useEffect, useState } from 'react';
+import Button from 'react-bootstrap/Button';
 
-function Catalogo( {userType} ) {
+function Catalogo({ userType }) {
+    const [products, setProducts] = useState([]);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        const controller = new AbortController();
+
+        const loadProducts = async () => {
+            try {
+                const response = await fetch('http://localhost:3000/catalog', {
+                    signal: controller.signal,
+                });
+                const data = await response.json();
+
+                if (!response.ok || data.status === false) {
+                    throw new Error(
+                        typeof data.message === 'string'
+                            ? data.message
+                            : 'No se pudieron cargar los productos'
+                    );
+                }
+
+                const productList = Array.isArray(data) ? data : data.message;
+                if (!Array.isArray(productList)) {
+                    throw new Error('La respuesta del servidor no contiene una lista de productos');
+                }
+
+                setProducts(productList);
+            } catch (loadError) {
+                if (loadError.name !== 'AbortError') {
+                    setError(loadError.message || 'No se pudieron cargar los productos');
+                }
+            }
+        };
+
+        loadProducts();
+        return () => controller.abort();
+    }, []);
+
     return (
-        <>        
+        <>
+            {error && <p role="alert">{error}</p>}
             <div>
                 {products.map((item) => (
-                    <Cards key={item.product_id} product={item} />
+                    <ProductCard key={item.product_id} product={item} userType={userType} />
                 ))}
             </div>
-            { userType === "marketing" && (
+            {userType === 'marketing' && (
                 <Button variant="primary" href="/form">Agregar producto</Button>
             )}
         </>

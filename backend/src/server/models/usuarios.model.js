@@ -103,6 +103,19 @@ const getAllUsers = async () => {
   }
 }
 
+const getRoleByEmail = async (email) => {
+  try {
+    const result = await db(
+      'SELECT rol AS role FROM usuarios WHERE LOWER(email) = LOWER($1) LIMIT 1;',
+      [email]
+    )
+    return result[0]?.role ?? null
+  } catch (error) {
+    console.error('❌ Error en getRoleByEmail:', error.message)
+    throw new Error('Error al obtener el rol del usuario')
+  }
+}
+
 // Actualizar usuario por ID
 const updateUser = async (usuario_id, { nombre, apellido, email, pass, rol }) => {
   try {
@@ -146,6 +159,7 @@ module.exports = {
   login,
   getUserById,
   getAllUsers,
+  getRoleByEmail,
   updateUser,
   deleteUser
 }

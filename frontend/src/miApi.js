@@ -1,9 +1,9 @@
-export default[
+export const Pages =[
     {
         id: 1,
         section_name: "Procesos",
         section_desc: "Seccion de procesos",
-        section_url: "/processes",
+        section_url: "/process",
         allowed: "seguridad"
     },
     {
@@ -17,7 +17,7 @@ export default[
         id: 3,
         section_name: "usuarios",
         section_desc: "Seccion de usuarios",
-        section_url: "/users",
+        section_url: "/user",
         allowed: "gestor de usuarios"
     }
 ]

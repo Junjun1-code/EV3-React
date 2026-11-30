@@ -8,7 +8,7 @@ const router = Router()
 
 router.get('/history', authMiddleware, historialController.HistoryfindAll)
 router.get('/history/:id', authMiddleware, historialController.HistoryfindById)
-
+router.post('/history', authMiddleware, historialController.Historycreate)
 // router.put('/:id', authMiddleware, historialController.HistoryupdateById)
 // router.delete('/:id', authMiddleware, historialController.HistorydeleteById)
 

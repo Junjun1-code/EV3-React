@@ -1,18 +1,17 @@
 // Librerias de Vite
-import { useState } from 'react'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
 // Vistas/paginas
 import Catalog from './pages/catalog'
-import Home from './pages/home.jsx'
 import Process from './pages/process_list.jsx'
 import Users from './pages/user_list.jsx'
 import Carro from './pages/cart.jsx'
 import Form from './pages/form.jsx'
+import Home from './pages/home.jsx';
 import { Auth } from './pages/auth';
-import { Home } from './pages/home';
 import { Account } from './pages/account';
 
 // Bootstrap
@@ -23,7 +22,7 @@ import Footer from "./components/Footer.jsx"
 import Nav from "./components/Navbar.jsx"
 
 // Auth / NeonDB
-import { authClient } from './auth';
+import { authClient } from '../auth';
 
 function App() {
   const [carro, setCarro] = useState([[]])
@@ -69,36 +68,24 @@ function App() {
     setUser(null);
   };
   if (loading) return <div>Loading...</div>;
-  if (session && user) {
-    return (
-      <div>
-        <h1>Logged in as {user.email}</h1>
-        <button onClick={handleSignOut}>Sign Out</button>
-      </div>
-    );
-  }
-
   return (
     <>
 
       {/* Se definen las rutas para frontend */}
 
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/auth/:pathname" element={<Auth />} />
-          <Route path="/account/:pathname" element={<Account />} />
-          <Route path="/catalog" element={<Catalog />} />
-          <Route path="/process" element={<Process />} />
-          <Route path="/user" element={<Users />} />
-          <Route path="/cart" element={<Carro />} />
-          <Route path="/form" element={<Form />} />
-        </Routes>
-      </BrowserRouter>
-      <Nav />
-
-      <Home />
-
+      <Nav session={session} user={user} />
+      
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/auth/:pathname" element={<Auth />} />
+        <Route path="/account/:pathname/:userId?" element={<Account />} />
+        <Route path="/catalog" element={<Catalog />} />
+        <Route path="/process" element={<Process />} />
+        <Route path="/user" element={<Users />} />
+        <Route path="/cart" element={<Carro />} />
+        <Route path="/form" element={<Form />} />
+      </Routes>
+      
       <Footer />
     </>
   )

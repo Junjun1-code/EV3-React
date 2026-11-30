@@ -5,8 +5,8 @@ module.exports.HistoryfindAll = () => db('SELECT * FROM modificaciones;')
 
 module.exports.HistoryfindById = (change_id) => db('SELECT * FROM modificaciones WHERE change_id = $1;', [change_id])
 
-module.exports.Historycreate = ({ change_type, change_desc, change_value, change_previous }) =>
-  db('INSERT INTO modificaciones (change_id, change_type, change_desc, change_value, change_previous) VALUES (DEFAULT, $1, $2, $3, $4) RETURNING *;', [change_type, change_desc, change_value, change_previous])
+module.exports.Historycreate = ({ change_type, change_desc, change_value }) =>
+  db('INSERT INTO modificaciones (change_id, change_type, change_desc, change_value) VALUES (DEFAULT, $1, $2, $3) RETURNING *;', [change_type, change_desc, change_value])
 
 // // eslint-disable-next-line camelcase
 // module.exports.HistoryupdateById = (id, { nombre, descripcion, precio, imagen_url }) =>

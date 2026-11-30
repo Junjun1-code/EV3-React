@@ -23,7 +23,7 @@ const db = (query, values) => pool
   .then(({ rows }) => rows)
   .catch((error) => {
     console.error('❌ Error en query:', error.message)
-    return error
+    throw error
   })
 
 module.exports = db

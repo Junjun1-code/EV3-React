@@ -1,6 +1,12 @@
 import Table from 'react-bootstrap/Table';
 
 function table() {
+    const [history, setHistory] = useState([]);
+    useEffect(() => {
+        fetch('http://localhost:3000/history')
+            .then((response) => response.json())
+            .then((data) => setHistory(data.message))
+    }, []);
     return (
         <Table striped bordered hover>
             <thead>

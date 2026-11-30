@@ -3,7 +3,7 @@ const cors = require('cors')
 require('dotenv').config()
 
 const { serverLog } = require('./middlewares/serverLog.middleware.js')
-const { usuariosRouter, productosRouter, errors } = require('./routers/index.js')
+const { usuariosRouter, productosRouter, errors, procesosRouter, historialRouter } = require('./routers/index.js')
 const { ClientBase } = require('pg')
 
 const app = express()
@@ -21,6 +21,8 @@ app.use(express.json())
 app.use(serverLog)
 
 app.use(productosRouter)
+app.use(procesosRouter)
+app.use(historialRouter)
 app.use(usuariosRouter)
 app.use(errors)
 
