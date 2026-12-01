@@ -50,7 +50,7 @@ function Catalogo({ userType }) {
                 ))}
             </div>
             {userType === 'marketing' && (
-                <Button variant="primary" href="/form">Agregar producto</Button>
+                <Button variant="primary" href="/form">New product</Button>
             )}
         </>
     );

@@ -12,10 +12,10 @@ function ProductCard({ product, item, userType, onAdd }) {
                 <Card.Text>{productData.description || productData.product_desc}</Card.Text>
                 <div className="horizontal">
                     {userType === 'marketing' ? (
-                        <Button variant="warning" href="/form">Editar</Button>
+                        <Button variant="warning" href="/form">Edit</Button>
                     ) : onAdd ? (
                         <Button variant="primary" onClick={() => onAdd(productData)}>
-                            Agregar al carro
+                            Add in cart
                         </Button>
                     ) : null}
                     <div className="vertical">

@@ -24,7 +24,7 @@ function ProductForm() {
             </Form.Group>
             {discount && (
                 <Form.Group className="mb-3" controlId="formBasicPriceDiscounted">
-                    <Form.Label> Product discounted price </Form.Label>
+                    <Form.Label> New value </Form.Label>
                     <Form.Control type="priceDiscounted" placeholder="-1$" />
                 </Form.Group>
             )}
