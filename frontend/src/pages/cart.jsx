@@ -1,8 +1,8 @@
-import Carro from '../components/Cart.jsx'
+import Carro from '../components/cart.jsx'
 
-function App(){
+function App({ carro, onRemove }){
     return (
-        <Carro />
+        <Carro carro={carro} onRemove={onRemove} />
     )
 }
 export default App

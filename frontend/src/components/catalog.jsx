@@ -2,7 +2,7 @@ import ProductCard from './productCard.jsx';
 import { useEffect, useState } from 'react';
 import Button from 'react-bootstrap/Button';
 
-function Catalogo({ userType }) {
+function Catalogo({ userType, onAdd }) {
     const [products, setProducts] = useState([]);
     const [error, setError] = useState('');
 
@@ -46,7 +46,7 @@ function Catalogo({ userType }) {
             {error && <p role="alert">{error}</p>}
             <div>
                 {products.map((item) => (
-                    <ProductCard key={item.product_id} product={item} userType={userType} />
+                    <ProductCard key={item.product_id} product={item} userType={userType} onAdd={onAdd} />
                 ))}
             </div>
             {userType === 'marketing' && (
@@ -56,4 +56,4 @@ function Catalogo({ userType }) {
     );
 }
 
-export default Catalogo
+export default Catalogo;

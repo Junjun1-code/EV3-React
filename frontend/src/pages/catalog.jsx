@@ -1,8 +1,8 @@
 import Catalog from '../components/Catalog.jsx'
 
-function App(){
+function App({ onAdd }){
     return (
-        <Catalog />
+        <Catalog onAdd={onAdd} />
     )
 }
 export default App

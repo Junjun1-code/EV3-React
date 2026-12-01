@@ -1,4 +1,5 @@
 import whatsappImage from '../assets/whatsapp.png';
+import instagramImage from '../assets/instagram.png';
 
 function footer() {
     return (
@@ -12,10 +13,10 @@ function footer() {
                 </div>
                 <div className="horizontal">
                     <a href="">
-                        <img src={whatsappImage} alt="Instagram" style={{ width: '40px', height: '40px' }} /> Whatsapp
+                        <img src={instagramImage} alt="Instagram" style={{ width: '40px', height: '40px' }} /> Instagram
                     </a>
                 </div>
-                <p> These values  aren't real </p>
+                <p> These values aren't real </p>
             </div>
         </>
     );

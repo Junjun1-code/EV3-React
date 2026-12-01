@@ -2,9 +2,11 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import NavDropdown from 'react-bootstrap/NavDropdown';
-import CartIcon from '../assets/cart.png'
 
-function NavBar({ session, user }) {
+
+function NavBar({ session, user, carro = [] }) {
+  const cartItems = Array.isArray(carro) ? carro : [];
+
   return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
@@ -15,15 +17,9 @@ function NavBar({ session, user }) {
             <Nav.Link href="/">Home</Nav.Link>
             <Nav.Link href="/catalog">Catalog</Nav.Link>
               <NavDropdown.Divider />
-              { cart === null || length(cart) === 0 ? (
-              <Nav.link href="/cart">
-                Cart <img src={CartIcon}></img>
-              </Nav.link>
-              ) : (
-                <Nav.link disabled>
-                  Cart
-                </Nav.link>
-              )}
+              <Nav.Link href="/cart">
+                Cart 🛒{cartItems.length > 0 ? ` (${cartItems.length})` : ''}
+              </Nav.Link>
             
             {!session || !user ? (
               <Nav.Link href="/auth/sign-in">Log in</Nav.Link>

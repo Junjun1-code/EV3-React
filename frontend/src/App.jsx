@@ -18,14 +18,14 @@ import { Account } from './pages/account';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 // Componentes
-import Footer from "./components/Footer.jsx"
-import Nav from "./components/Navbar.jsx"
+import Footer from "./components/footer.jsx"
+import Nav from "./components/navbar.jsx"
 
 // Auth / NeonDB
 import { authClient } from '../auth';
 
 function App() {
-  const [carro, setCarro] = useState([[]])
+  const [carro, setCarro] = useState([])
 
   // Variables para Auth/NeonDB usadas en /components/LogIn
   
@@ -67,22 +67,45 @@ function App() {
     setSession(null);
     setUser(null);
   };
+  const addToCart = (product) => {
+    setCarro((currentCart) => {
+      const existingProduct = currentCart.find(
+        (item) => item.product_id === product.product_id
+      );
+
+      if (existingProduct) {
+        return currentCart.map((item) =>
+          item.product_id === product.product_id
+            ? { ...item, quantity: (item.quantity || 1) + 1 }
+            : item
+        );
+      }
+
+      return [...currentCart, { ...product, quantity: 1 }];
+    });
+  };
+
+  const removeFromCart = (productId) => {
+    setCarro((currentCart) =>
+      currentCart.filter((item) => item.product_id !== productId)
+    );
+  };
   if (loading) return <div>Loading...</div>;
   return (
     <>
 
       {/* Se definen las rutas para frontend */}
 
-      <Nav session={session} user={user} />
+      <Nav session={session} user={user} carro={carro} />
       
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/auth/:pathname" element={<Auth />} />
         <Route path="/account/:pathname/:userId?" element={<Account />} />
-        <Route path="/catalog" element={<Catalog />} />
+        <Route path="/catalog" element={<Catalog onAdd={addToCart} />} />
         <Route path="/process" element={<Process />} />
         <Route path="/user" element={<Users />} />
-        <Route path="/cart" element={<Carro />} />
+        <Route path="/cart" element={<Carro carro={carro} onRemove={removeFromCart} />} />
         <Route path="/form" element={<Form />} />
       </Routes>
       

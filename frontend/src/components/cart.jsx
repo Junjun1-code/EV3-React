@@ -1,11 +1,26 @@
 import Cards from './productCard.jsx'
+import Button from 'react-bootstrap/Button';
 
-function Carro(carro) {
+function Carro({ carro = [], onRemove }) {
+    const cartItems = Array.isArray(carro) ? carro : [];
+
     return (
         <div className='page-shell main-page'>
-            {carro.map((item) => (
-                <Cards key={item.product_id} item={item} />
-            ))}
+            {cartItems.length === 0 ? (
+                <p>The cart is empty.</p>
+            ) : (
+                cartItems.map((item) => (
+                    <div key={item.product_id}>
+                        <Cards item={item} />
+                        <p>Quantity: {item.quantity || 1}</p>
+                        {onRemove && (
+                            <Button variant="danger" onClick={() => onRemove(item.product_id)}>
+                                Remove
+                            </Button>
+                        )}
+                    </div>
+                ))
+            )}
         </div>
     );
 }

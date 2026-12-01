@@ -6,7 +6,8 @@ import { authClient } from '../../auth'
 export function Home() {
   const [role, setRole] = useState(null)
   const [loading, setLoading] = useState(true)
-
+  const [error, setError] = useState('')
+  
   useEffect(() => {
     const controller = new AbortController()
 
