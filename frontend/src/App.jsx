@@ -133,6 +133,7 @@ function App() {
           <Route path="/user" element={<Users />} />
           <Route path="/cart" element={<Carro carro={carro} onRemove={removeFromCart} />} />
           <Route path="/form" element={formElement} />
+          <Route path="/form/:productId" element={formElement} />
           <Route path="/history" element={<History />} />
         </Routes>
       </main>

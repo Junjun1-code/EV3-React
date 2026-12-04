@@ -1,5 +1,4 @@
 import Cards from './productCard.jsx'
-import Button from 'react-bootstrap/Button';
 
 function Carro({ carro = [], onRemove }) {
     const cartItems = Array.isArray(carro) ? carro : [];
@@ -11,13 +10,12 @@ function Carro({ carro = [], onRemove }) {
             ) : (
                 cartItems.map((item) => (
                     <div className="cart-item" key={item.product_id}>
-                        <Cards item={item} />
-                        <p>Quantity: {item.quantity || 1}</p>
-                        {onRemove && (
-                            <Button variant="danger" onClick={() => onRemove(item.product_id)}>
-                                Remove
-                            </Button>
-                        )}
+                        <Cards
+                            item={item}
+                            inCart
+                            quantity={item.quantity || 1}
+                            onRemove={onRemove}
+                        />
                     </div>
                 ))
             )}

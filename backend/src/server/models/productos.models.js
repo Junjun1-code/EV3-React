@@ -7,11 +7,11 @@ module.exports.ProductOrderByDiscount = (product_id) => db("SELECT * FROM produc
 
 module.exports.ProductfindById = (product_id) => db('SELECT * FROM productos WHERE product_id = $1;', [product_id])
 
-module.exports.Productcreate = ({ product_name, product_desc, price, discount, img_url }) =>
-  db('INSERT INTO productos (product_id, product_name, product_desc, price, discount, img_url) VALUES (DEFAULT, $1, $2, $3, $4, $5) RETURNING *;', [product_name, product_desc, price, discount, img_url])
+module.exports.Productcreate = ({ product_name, product_desc, price, discount, img_url, stock }) =>
+  db('INSERT INTO productos (product_id, product_name, product_desc, price, discount, img_url, stock) VALUES (DEFAULT, $1, $2, $3, $4, $5, $6) RETURNING *;', [product_name, product_desc, price, discount, img_url, stock])
 
 // eslint-disable-next-line camelcase
-module.exports.ProductupdateById = (product_id, { product_name, product_desc, price, discount, img_url }) =>
-  db('UPDATE productos SET product_name = $2, product_desc=$3, price = $4, discount = $5, img_url = $6 WHERE product_id = $1 RETURNING *;', [product_id, product_name, description, price, discount, img_url])
+module.exports.ProductupdateById = (product_id, { product_name, product_desc, price, discount, img_url, stock }) =>
+  db('UPDATE productos SET product_name = $2, product_desc=$3, price = $4, discount = $5, img_url = $6, stock = $7 WHERE product_id = $1 RETURNING *;', [product_id, product_name, product_desc, price, discount, img_url, stock])
 
 module.exports.ProductdeleteById = (product_id) => db('DELETE FROM productos WHERE product_id = $1 RETURNING *;', [product_id])

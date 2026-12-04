@@ -5,7 +5,13 @@ module.exports.ProductfindAll = (req, res) => sql.ProductfindAll()
   .catch((error) => res.status(500).json({ status: false, code: 500, message: error }))
 
 module.exports.ProductfindById = (req, res) => sql.ProductfindById(req.params.id)
-  .then(([result]) => res.status(200).json({ status: true, code: 200, message: result }))
+  .then(([result]) => {
+    if (!result) {
+      return res.status(404).json({ status: false, code: 404, message: 'Producto no encontrado' })
+    }
+
+    return res.status(200).json({ status: true, code: 200, message: result })
+  })
   .catch((error) => res.status(500).json({ status: false, code: 500, message: error }))
 
 module.exports.Productcreate = (req, res) => sql.Productcreate(req.body)
@@ -13,9 +19,21 @@ module.exports.Productcreate = (req, res) => sql.Productcreate(req.body)
   .catch((error) => res.status(500).json({ status: false, code: 500, message: error }))
 
 module.exports.ProductupdateById = (req, res) => sql.ProductupdateById(req.params.id, req.body)
-  .then(([result]) => res.status(200).json({ status: true, code: 200, message: result }))
+  .then(([result]) => {
+    if (!result) {
+      return res.status(404).json({ status: false, code: 404, message: 'Producto no encontrado' })
+    }
+
+    return res.status(200).json({ status: true, code: 200, message: result })
+  })
   .catch((error) => res.status(500).json({ status: false, code: 500, message: error }))
 
 module.exports.ProductdeleteById = (req, res) => sql.ProductdeleteById(req.params.id)
-  .then(([result]) => res.status(200).json({ status: true, code: 200, message: result }))
+  .then(([result]) => {
+    if (!result) {
+      return res.status(404).json({ status: false, code: 404, message: 'Producto no encontrado' })
+    }
+
+    return res.status(200).json({ status: true, code: 200, message: result })
+  })
   .catch((error) => res.status(500).json({ status: false, code: 500, message: error }))

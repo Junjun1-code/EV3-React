@@ -7,6 +7,12 @@ function Catalogo({ userType, roleLoading, onAdd }) {
     const [products, setProducts] = useState([]);
     const [error, setError] = useState('');
 
+    const removeProduct = (productId) => {
+        setProducts((currentProducts) =>
+            currentProducts.filter((product) => product.product_id !== productId)
+        );
+    };
+
     useEffect(() => {
         const controller = new AbortController();
 
@@ -46,7 +52,14 @@ function Catalogo({ userType, roleLoading, onAdd }) {
         <div className="page-shell catalog-page">
             {error && <p role="alert">{error}</p>}
             {products.map((item) => (
-                <ProductCard key={item.product_id} product={item} userType={userType} roleLoading={roleLoading} onAdd={onAdd} />
+                <ProductCard
+                    key={item.product_id}
+                    product={item}
+                    userType={userType}
+                    roleLoading={roleLoading}
+                    onAdd={onAdd}
+                    onDelete={removeProduct}
+                />
             ))}
             {!roleLoading && userType === 'marketing' && (
                 <Button as={Link} to="/form" variant="primary">New product</Button>
