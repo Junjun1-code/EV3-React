@@ -1,4 +1,4 @@
-import Catalog from '../components/Catalog.jsx'
+import Catalog from '../components/catalog.jsx'
 
 function App({ onAdd }){
     return (

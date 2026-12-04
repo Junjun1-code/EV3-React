@@ -99,7 +99,7 @@ function ProcessList() {
     };
 
     return (
-        <>
+        <div className="page-shell table-page">
             {error && <p role="alert">{error}</p>}
             <Table striped bordered hover>
                 <thead>
@@ -136,7 +136,7 @@ function ProcessList() {
                     ))}
                 </tbody>
             </Table>
-        </>
+        </div>
     );
 }
 

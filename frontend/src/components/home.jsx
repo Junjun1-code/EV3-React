@@ -47,15 +47,11 @@ export function Home() {
 
   return (
     <>
-      <div>
-        <h1 className="Center"> Welcome! </h1>
-
-
-        <div className='page-shell main-page'>
-          {Pages.map((item) => (
-            <HomeCard key={item.id} item={item} role={role} />
-          ))}
-        </div>
+      <div className="page-shell main-page">
+        <h1>¡Bienvenido!</h1>
+        {Pages.map((item) => (
+          <HomeCard key={item.id} item={item} role={role} />
+        ))}
       </div>
     </>
   );

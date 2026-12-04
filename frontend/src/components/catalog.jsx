@@ -1,6 +1,7 @@
 import ProductCard from './productCard.jsx';
 import { useEffect, useState } from 'react';
 import Button from 'react-bootstrap/Button';
+import { Link } from 'react-router-dom';
 
 function Catalogo({ userType, onAdd }) {
     const [products, setProducts] = useState([]);
@@ -42,17 +43,15 @@ function Catalogo({ userType, onAdd }) {
     }, []);
 
     return (
-        <>
+        <div className="page-shell catalog-page">
             {error && <p role="alert">{error}</p>}
-            <div>
-                {products.map((item) => (
-                    <ProductCard key={item.product_id} product={item} userType={userType} onAdd={onAdd} />
-                ))}
-            </div>
+            {products.map((item) => (
+                <ProductCard key={item.product_id} product={item} userType={userType} onAdd={onAdd} />
+            ))}
             {userType === 'marketing' && (
-                <Button variant="primary" href="/form">New product</Button>
+                <Button as={Link} to="/form" variant="primary">New product</Button>
             )}
-        </>
+        </div>
     );
 }
 

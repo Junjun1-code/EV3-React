@@ -98,16 +98,18 @@ function App() {
 
       <Nav session={session} user={user} carro={carro} />
       
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/auth/:pathname" element={<Auth />} />
-        <Route path="/account/:pathname/:userId?" element={<Account />} />
-        <Route path="/catalog" element={<Catalog onAdd={addToCart} />} />
-        <Route path="/process" element={<Process />} />
-        <Route path="/user" element={<Users />} />
-        <Route path="/cart" element={<Carro carro={carro} onRemove={removeFromCart} />} />
-        <Route path="/form" element={<Form />} />
-      </Routes>
+      <main className="app-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/auth/:pathname" element={<Auth />} />
+          <Route path="/account/:pathname/:userId?" element={<Account />} />
+          <Route path="/catalog" element={<Catalog onAdd={addToCart} />} />
+          <Route path="/process" element={<Process />} />
+          <Route path="/user" element={<Users />} />
+          <Route path="/cart" element={<Carro carro={carro} onRemove={removeFromCart} />} />
+          <Route path="/form" element={<Form />} />
+        </Routes>
+      </main>
       
       <Footer />
     </>

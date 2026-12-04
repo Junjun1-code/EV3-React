@@ -4,20 +4,18 @@ import instagramImage from '../assets/instagram.png';
 function footer() {
     return (
         <>
-            <div className='vertical'>
-                <h1 className="center"> Contact us at </h1>
-                <div className="horizontal">
+            <footer className="site-footer">
+                <h2>Contact us</h2>
+                <div className="footer-links">
                     <a href="https://wa.me/56911532224">
-                        <img src={whatsappImage} alt="WhatsApp" style={{ width: '40px', height: '40px' }} /> Whatsapp
+                        <img src={whatsappImage} alt="" /> WhatsApp
                     </a>
-                </div>
-                <div className="horizontal">
                     <a href="">
-                        <img src={instagramImage} alt="Instagram" style={{ width: '40px', height: '40px' }} /> Instagram
+                        <img src={instagramImage} alt="" /> Instagram
                     </a>
                 </div>
-                <p> These values aren't real </p>
-            </div>
+                <p>Los datos de contacto son de ejemplo.</p>
+            </footer>
         </>
     );
 }

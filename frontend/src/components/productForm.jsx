@@ -3,7 +3,7 @@ import Form from 'react-bootstrap/Form';
 
 function ProductForm() {
     return (
-        <Form>
+        <Form className="page-shell form-page">
             <Form.Group className="mb-3" controlId="formBasicName">
                 <Form.Label> Product Name </Form.Label>
                 <Form.Control type="name" placeholder="Enter product name" />

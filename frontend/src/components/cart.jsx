@@ -5,12 +5,12 @@ function Carro({ carro = [], onRemove }) {
     const cartItems = Array.isArray(carro) ? carro : [];
 
     return (
-        <div className='page-shell main-page'>
+        <div className='page-shell cart-page'>
             {cartItems.length === 0 ? (
                 <p>The cart is empty.</p>
             ) : (
                 cartItems.map((item) => (
-                    <div key={item.product_id}>
+                    <div className="cart-item" key={item.product_id}>
                         <Cards item={item} />
                         <p>Quantity: {item.quantity || 1}</p>
                         {onRemove && (

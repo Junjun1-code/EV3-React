@@ -47,7 +47,7 @@ function table() {
     }, []);
 
     return (
-        <>
+        <div className="page-shell table-page">
             {error && <div className="alert alert-danger">{error}</div>}
             {!error &&
                 <Table striped bordered hover>
@@ -72,7 +72,7 @@ function table() {
                     </tbody>
                 </Table>
             }
-        </>
+        </div>
     );
 }
 
