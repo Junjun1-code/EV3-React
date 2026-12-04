@@ -24,7 +24,7 @@ CREATE TABLE productos (
     product_desc VARCHAR(255),
     price NUMERIC(10,2) NOT NULL CHECK (price > 0),
     discount NUMERIC(10,2) CHECK (discount < price),
-    img_url VARCHAR(255) NOT NULL,
+    img_url VARCHAR(325) NOT NULL,
     stock INTEGER NOT NULL CHECK (stock > 0)
 );
 
