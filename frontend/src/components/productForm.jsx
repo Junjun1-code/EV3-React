@@ -19,6 +19,7 @@ function ProductForm() {
                 <Form.Control type="price" placeholder="-1$" />
             </Form.Group>
 
+
             <Form.Group className="mb-3" controlId="formBasicCheckbox">
                 <Form.Check type="discount" label="Product in discount?" />
             </Form.Group>
@@ -28,6 +29,12 @@ function ProductForm() {
                     <Form.Control type="priceDiscounted" placeholder="-1$" />
                 </Form.Group>
             )}
+
+            <Form.Group className="mb-3" controlId="formBasicStock">
+                <Form.Label> Stock </Form.Label>
+                <Form.Control type="stock" placeholder="-1" />
+            </Form.Group>
+
             <Button variant="primary" type="submit">
                 Submit
             </Button>

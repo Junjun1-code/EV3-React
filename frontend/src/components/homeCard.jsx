@@ -2,7 +2,7 @@ import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 
 function HomeCard({ item, role }) {
-    if (item.allowed !== '*' && item.allowed !== role) return null
+    if (item.allowed !== '*' && !item.allowed.includes(role)) return null
 
     return (
       <Card style={{ width: '18rem' }}>

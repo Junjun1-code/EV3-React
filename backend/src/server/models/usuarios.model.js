@@ -1,162 +1,98 @@
 const db = require('../database/db_connect.js')
-const bcrypt = require('bcrypt')
 
-// Función para registrar usuarios con contraseña encriptada
-const register = async ({ nombre, apellido, email, pass, rol }) => {
-  try {
-    if (!nombre || !apellido || !email || !pass || !rol) {
-      throw new Error('Todos los campos son obligatorios')
-    }
+const userFields = `
+  u.id,
+  u.name,
+  u.email,
+  u.image,
+  to_jsonb(u)->>'role' AS role
+`
 
-    console.log('🔹 Registrando usuario:', { nombre, apellido, email, rol })
-
-    const hashedPassword = await bcrypt.hash(pass.trim(), 10)
-    console.log('🔐 Contraseña encriptada:', hashedPassword)
-
-    const result = await db(
-      'INSERT INTO usuarios (usuario_id, nombre, apellido, email, pass, rol) VALUES (DEFAULT, $1, $2, $3, $4, $5) RETURNING usuario_id, nombre, apellido, email, rol;',
-      [nombre.trim(), apellido.trim(), email.trim(), hashedPassword, rol.trim()]
-    )
-
-    if (!result || result.length === 0) {
-      throw new Error('No se pudo registrar el usuario')
-    }
-
-    console.log('✅ Usuario registrado con éxito:', result[0])
-    return result[0]
-  } catch (error) {
-    console.error('❌ Error en register:', error.message)
-    throw new Error(error.message)
-  }
+const getUserById = async (id) => {
+  const result = await db(
+    `SELECT ${userFields} FROM neon_auth."user" u WHERE u.id = $1;`,
+    [id]
+  )
+  return result[0] ?? null
 }
 
-// Función para login con verificación de contraseña encriptada
-const login = async ({ email, password }) => {
-  try {
-    if (!email || !password) {
-      throw new Error('Email y contraseña son obligatorios')
-    }
-
-    email = email.trim()
-    password = password.trim()
-
-    console.log('🔍 Iniciando sesión con:', { email })
-    const user = await db(
-      'SELECT usuario_id, nombre, apellido, pass, rol FROM usuarios WHERE email = $1;',
-      [email]
-    )
-
-    if (!user || user.length === 0) {
-      throw new Error('Usuario no encontrado')
-    }
-
-    const storedPassword = user[0].pass
-    if (!storedPassword) {
-      throw new Error('Contraseña no encontrada en la base de datos')
-    }
-
-    const isMatch = await bcrypt.compare(password, storedPassword)
-    if (!isMatch) {
-      throw new Error('Credenciales inválidas')
-    }
-
-    console.log('✅ Usuario autenticado correctamente:', {
-      usuario_id: user[0].usuario_id,
-      nombre: user[0].nombre,
-      apellido: user[0].apellido,
-      rol: user[0].rol,
-    })
-
-    return {
-      usuario_id: user[0].usuario_id,
-      nombre: user[0].nombre,
-      apellido: user[0].apellido,
-      rol: user[0].rol,
-    }
-  } catch (error) {
-    console.error('❌ Error en login:', error.message)
-    throw new Error(error.message)
-  }
-}
-
-// Obtener usuario por ID
-const getUserById = async (usuario_id) => {
-  try {
-    const result = await db(
-      'SELECT usuario_id, nombre, apellido, email, rol FROM usuarios WHERE usuario_id = $1;',
-      [usuario_id]
-    )
-    return result.length > 0 ? result[0] : null
-  } catch (error) {
-    console.error('❌ Error en getUserById:', error.message)
-    throw new Error('Error al obtener el usuario')
-  }
-}
-
-// Obtener todos los usuarios (Admin)
-const getAllUsers = async () => {
-  try {
-    return await db('SELECT usuario_id, nombre, apellido, email, rol FROM usuarios;')
-  } catch (error) {
-    console.error('❌ Error en getAllUsers:', error.message)
-    throw new Error('Error al obtener la lista de usuarios')
-  }
-}
+const getAllUsers = () => db(
+  `SELECT ${userFields} FROM neon_auth."user" u ORDER BY u."createdAt" DESC;`
+)
 
 const getRoleByEmail = async (email) => {
-  try {
-    const result = await db(
-      'SELECT rol AS role FROM usuarios WHERE LOWER(email) = LOWER($1) LIMIT 1;',
-      [email]
-    )
-    return result[0]?.role ?? null
-  } catch (error) {
-    console.error('❌ Error en getRoleByEmail:', error.message)
-    throw new Error('Error al obtener el rol del usuario')
-  }
+  const result = await db(
+    `SELECT to_jsonb(u)->>'role' AS role
+     FROM neon_auth."user" u
+     WHERE LOWER(u.email) = LOWER($1)
+     LIMIT 1;`,
+    [email]
+  )
+  return result[0]?.role ?? null
 }
 
-// Actualizar usuario por ID
-const updateUser = async (usuario_id, { nombre, apellido, email, pass, rol }) => {
-  try {
-    if (!usuario_id) {
-      throw new Error('ID de usuario es obligatorio')
-    }
-
-    let query = 'UPDATE usuarios SET nombre = $1, apellido = $2, email = $3, rol = $4'
-    const values = [nombre.trim(), apellido.trim(), email.trim(), rol.trim()]
-
-    if (pass) {
-      const hashedPassword = await bcrypt.hash(pass.trim(), 10)
-      query += ', pass = $5 WHERE usuario_id = $6 RETURNING usuario_id, nombre, apellido, email, rol;'
-      values.push(hashedPassword, usuario_id)
-    } else {
-      query += ' WHERE usuario_id = $5 RETURNING usuario_id, nombre, apellido, email, rol;'
-      values.push(usuario_id)
-    }
-
-    const result = await db(query, values)
-    return result.length > 0 ? result[0] : null
-  } catch (error) {
-    console.error('❌ Error en updateUser:', error.message)
-    throw new Error('Error al actualizar el usuario')
+const updateUser = async (id, { name, email, image }) => {
+  if (id == null || id === '') {
+    throw new Error('ID de usuario es obligatorio')
   }
+
+  const updates = []
+  const values = []
+
+  if (name !== undefined) {
+    if (typeof name !== 'string' || !name.trim()) {
+      throw new Error('El nombre no puede estar vacío')
+    }
+    values.push(name.trim())
+    updates.push(`name = $${values.length}`)
+  }
+
+  if (email !== undefined) {
+    if (typeof email !== 'string' || !email.trim()) {
+      throw new Error('El email no puede estar vacío')
+    }
+    values.push(email.trim())
+    updates.push(`email = $${values.length}`)
+  }
+
+  if (image !== undefined) {
+    if (image !== null && typeof image !== 'string') {
+      throw new Error('La imagen debe ser una URL o null')
+    }
+    values.push(image)
+    updates.push(`image = $${values.length}`)
+  }
+
+  if (updates.length === 0) {
+    throw new Error('Debe proporcionar al menos un campo para actualizar')
+  }
+
+  updates.push('"updatedAt" = NOW()')
+  values.push(id)
+
+  const result = await db(
+    `UPDATE neon_auth."user" AS u
+     SET ${updates.join(', ')}
+     WHERE u.id = $${values.length}
+     RETURNING u.id, u.name, u.email, u."emailVerified", u.image, u."createdAt", u."updatedAt", to_jsonb(u)->>'role' AS role;`,
+    values
+  )
+  return result[0] ?? null
 }
 
-// Eliminar usuario por ID
-const deleteUser = async (usuario_id) => {
-  try {
-    const result = await db('DELETE FROM usuarios WHERE usuario_id = $1 RETURNING usuario_id;', [usuario_id])
-    return result.length > 0 ? result[0] : null
-  } catch (error) {
-    console.error('❌ Error en deleteUser:', error.message)
-    throw new Error('Error al eliminar el usuario')
+const deleteUser = async (id) => {
+  if (id == null || id === '') {
+    throw new Error('ID de usuario es obligatorio')
   }
+
+  const result = await db(
+    'DELETE FROM neon_auth."user" WHERE id = $1 RETURNING id;',
+    [id]
+  )
+  return result[0] ?? null
 }
 
 module.exports = {
-  register,
-  login,
   getUserById,
   getAllUsers,
   getRoleByEmail,

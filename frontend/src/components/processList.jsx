@@ -117,7 +117,11 @@ function ProcessList() {
                             <td>{index + 1}</td>
                             <td>{process.process_name}</td>
                             <td>{process.process_class}</td>
-                            <td>{process.process_state}</td>
+                            {process.process_state === "Activo" ? (
+                                <td>On</td>
+                            ) : (
+                                <td>Off</td>
+                            )}
                             <td>
                                 <Button
                                     onClick={() => changeProcessState(
