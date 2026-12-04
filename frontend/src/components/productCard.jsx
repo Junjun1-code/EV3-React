@@ -2,7 +2,7 @@ import Button from 'react-bootstrap/Button';
 import Card from 'react-bootstrap/Card';
 import { Link } from 'react-router-dom';
 
-function ProductCard({ product, item, userType, onAdd }) {
+function ProductCard({ product, item, userType, roleLoading, onAdd }) {
     const productData = product || item;
 
     return (
@@ -12,7 +12,7 @@ function ProductCard({ product, item, userType, onAdd }) {
                 <Card.Title>{productData.product_name}</Card.Title>
                 <Card.Text>{productData.description || productData.product_desc}</Card.Text>
                 <div className="horizontal">
-                    {userType === 'marketing' ? (
+                    {roleLoading ? null : userType === 'marketing' ? (
                         <Button as={Link} to="/form" variant="warning">Edit</Button>
                     ) : onAdd ? (
                         <Button variant="primary" onClick={() => onAdd(productData)}>

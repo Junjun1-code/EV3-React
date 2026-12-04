@@ -1,8 +1,8 @@
-import Home from '../components/Home.jsx'
+import Home from '../components/home.jsx'
 
-function App(){
+function App({ role, roleLoading }){
     return (
-        <Home />
+        <Home role={role} roleLoading={roleLoading} />
     )
 }
 export default App

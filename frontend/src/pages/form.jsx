@@ -1,4 +1,4 @@
-import ProductForm from '../components/ProductForm.jsx'
+import ProductForm from '../components/productForm.jsx'
 
 function App( {formType} ) {
     return (

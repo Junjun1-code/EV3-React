@@ -1,7 +1,10 @@
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
+import { useState } from 'react';
 
 function ProductForm() {
+    const [discount, setDiscount] = useState(false);
+
     return (
         <Form className="page-shell form-page">
             <Form.Group className="mb-3" controlId="formBasicName">
@@ -21,7 +24,12 @@ function ProductForm() {
 
 
             <Form.Group className="mb-3" controlId="formBasicCheckbox">
-                <Form.Check type="discount" label="Product in discount?" />
+                <Form.Check
+                    type="checkbox"
+                    label="Product in discount?"
+                    checked={discount}
+                    onChange={(event) => setDiscount(event.target.checked)}
+                />
             </Form.Group>
             {discount && (
                 <Form.Group className="mb-3" controlId="formBasicPriceDiscounted">

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router-dom';
 
-function Catalogo({ userType, onAdd }) {
+function Catalogo({ userType, roleLoading, onAdd }) {
     const [products, setProducts] = useState([]);
     const [error, setError] = useState('');
 
@@ -46,9 +46,9 @@ function Catalogo({ userType, onAdd }) {
         <div className="page-shell catalog-page">
             {error && <p role="alert">{error}</p>}
             {products.map((item) => (
-                <ProductCard key={item.product_id} product={item} userType={userType} onAdd={onAdd} />
+                <ProductCard key={item.product_id} product={item} userType={userType} roleLoading={roleLoading} onAdd={onAdd} />
             ))}
-            {userType === 'marketing' && (
+            {!roleLoading && userType === 'marketing' && (
                 <Button as={Link} to="/form" variant="primary">New product</Button>
             )}
         </div>
