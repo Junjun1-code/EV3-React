@@ -11,6 +11,7 @@ import Users from './pages/user_list.jsx'
 import Carro from './pages/cart.jsx'
 import Form from './pages/form.jsx'
 import Home from './pages/home.jsx';
+import History from './pages/history.jsx'
 import { Auth } from './pages/auth';
 import { Account } from './pages/account';
 
@@ -108,6 +109,7 @@ function App() {
           <Route path="/user" element={<Users />} />
           <Route path="/cart" element={<Carro carro={carro} onRemove={removeFromCart} />} />
           <Route path="/form" element={<Form />} />
+          <Route path="/history" element={<History />} />
         </Routes>
       </main>
       

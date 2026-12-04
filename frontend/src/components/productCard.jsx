@@ -19,12 +19,14 @@ function ProductCard({ product, item, userType, onAdd }) {
                             Add in cart
                         </Button>
                     ) : null}
-                    <div className="vertical">
-                        {productData.discount ? (
-                            <p className="discount">${productData.discount}</p>
-                        ) : null}
+                    {productData.discount ? (
+                        <div className="vertical">
+                            <p className="discount">${productData.price}</p>
+                            <p className="price">${productData.discount}</p>
+                        </div>
+                    ) : (
                         <p className="price">${productData.price}</p>
-                    </div>
+                    )}
                 </div>
             </Card.Body>
         </Card>

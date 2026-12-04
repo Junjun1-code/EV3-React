@@ -181,6 +181,7 @@
 .product-card .discount {
   color: #d16045;
   font-size: 0.85rem;
+  text-decoration: line-through;
 }
 
 .btn {
